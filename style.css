@@ -1,0 +1,227 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+#particles {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: #0f0f0f;
+}
+body {
+    background: #0f0f0f;
+    color: white;
+}
+
+/* NAV */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 10%;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 20px;
+    color: #00ff88;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+}
+#logoTyping::after {
+    content: "|";
+    margin-left: 3px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0; }
+}
+.logo::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0%;
+    height: 2px;
+    background: #00ff88;
+    transition: width 0.3s ease;
+}
+
+.logo:hover {
+    text-shadow: 0 0 12px rgba(0,255,136,0.7);
+    transform: translateY(-2px);
+}
+
+.logo:hover::after {
+    width: 100%;
+}
+
+.nav-links a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: white;
+    transition: 0.2s;
+}
+
+.nav-links a:hover {
+    color: #00ff88;
+}
+
+/* HERO */
+
+.hero {
+    height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    background: radial-gradient(circle at center, rgba(0,255,136,0.15), transparent 60%);
+}
+
+.hero h1 {
+    font-size: 55px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.typing {
+    margin-top: 10px;
+    font-weight: 400;
+    color: #00ff88;
+    min-height: 30px;
+}
+
+.hero h1 {
+    font-size: 50px;
+}
+
+.hero p {
+    margin-top: 10px;
+    color: #aaa;
+}
+
+/* ABOUT */
+
+.about, .projects, .contact {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+/* PROJECT CARD */
+
+.project-card {
+    margin-top: 30px;
+    background: rgba(255,255,255,0.05);
+    padding: 30px;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    background: rgba(0,255,136,0.08);
+}
+
+.project-card a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 8px 14px;
+    background: #00ff88;
+    color: black;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.project-card a:hover {
+    background: #00cc6a;
+}
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ========================= */
+/* 📱 RESPONSIVE MOBILE */
+/* ========================= */
+
+@media (max-width: 768px) {
+
+    nav {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        padding: 15px 5%;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 15px;
+    }
+
+    .hero {
+        height: 70vh;
+        padding: 0 20px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .typing {
+        font-size: 18px;
+    }
+
+    .about,
+    .projects,
+    .contact {
+        padding: 60px 8%;
+    }
+
+    .project-card {
+        padding: 20px;
+    }
+
+    .project-card h3 {
+        font-size: 20px;
+    }
+
+}
+@media (max-width: 480px) {
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .typing {
+        font-size: 16px;
+    }
+
+    .project-card {
+        border-radius: 12px;
+    }
+
+}
+.no-cursor::after {
+    content: "";
+    animation: none;
+}
